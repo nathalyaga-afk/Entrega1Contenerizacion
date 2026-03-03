@@ -1,0 +1,18 @@
+﻿services:
+  web:
+    build: .
+    container_name: node-web
+    environment:
+      PORT: 3000
+      DB_HOST: mysql-demo
+      DB_USER: root
+      DB_PASSWORD: Root123*
+      DB_NAME: tienda_db
+    ports:
+      - "8080:3000"
+    networks:
+      - red-app
+
+networks:
+  red-app:
+    external: true
